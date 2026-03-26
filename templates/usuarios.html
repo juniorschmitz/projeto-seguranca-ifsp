@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Área dos Usuários — Mini App{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <div>
+      <h1>
+        Área do Usuário
+        <span class="badge badge-user">Usuário</span>
+      </h1>
+      <p class="subtitle">Logado como <strong>{{ user.username }}</strong></p>
+    </div>
+    <a href="/logout" class="btn btn-danger btn-sm">Encerrar sessão</a>
+  </div>
+
+  <div class="restricted-box">
+    <div class="icon">👤</div>
+    <p>Página de acesso restrito aos usuários comuns</p>
+  </div>
+</div>
+{% endblock %}

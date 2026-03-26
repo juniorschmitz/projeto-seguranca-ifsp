@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Erro {{ code }} — Mini App{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align:center;">
+  <div style="font-size:3rem; margin-bottom:0.5rem;">
+    {% if code == 403 %}🚫{% elif code == 404 %}🔍{% else %}⚠️{% endif %}
+  </div>
+  <h1 style="font-size:1.8rem; margin-bottom:0.5rem;">
+    {{ code if code else "Erro" }}
+  </h1>
+  <p style="color:#6b7280; margin-bottom:1.8rem;">{{ message }}</p>
+  <a href="/login" class="btn btn-primary" style="display:inline-block; width:auto; padding:0.6rem 2rem;">
+    Voltar ao login
+  </a>
+</div>
+{% endblock %}

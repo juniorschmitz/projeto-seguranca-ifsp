@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Cadastro de Usuários — Mini App{% endblock %}
+
+{% block content %}
+<div class="card card-wide">
+  <div class="page-header">
+    <div>
+      <h1>
+        Cadastro de Usuários
+        <span class="badge badge-admin">Admin</span>
+      </h1>
+      <p class="subtitle">Logado como <strong>{{ user.username }}</strong></p>
+    </div>
+    <a href="/logout" class="btn btn-danger btn-sm">Encerrar sessão</a>
+  </div>
+
+  {% if message %}
+    <div class="alert alert-success">{{ message }}</div>
+  {% endif %}
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <form method="POST" action="/cadastro" autocomplete="off">
+    <!-- Token CSRF oculto: gerado em security.py e validado no POST -->
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+    <label for="username">Usuário</label>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      maxlength="64"
+      placeholder="3 a 64 caracteres alfanuméricos"
+      required
+    >
+
+    <label for="password">Senha</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      maxlength="64"
+      placeholder="Mínimo 6 caracteres"
+      required
+    >
+
+    <label for="role">Tipo de usuário</label>
+    <select id="role" name="role" required>
+      <option value="" disabled selected>Selecione o tipo</option>
+      <option value="admin">Usuário administrador</option>
+      <option value="user">Usuário comum</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary">Cadastrar usuário</button>
+  </form>
+
+  <hr class="divider">
+  <p class="info-row">
+    Área restrita. Apenas administradores podem cadastrar novos usuários.
+  </p>
+</div>
+{% endblock %}
